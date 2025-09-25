@@ -1,0 +1,81 @@
+<ng-container *ngIf="isAdmin; else userLayout">
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav mode="side" [(opened)]="sidebarOpen">
+      <div class="sidebar-header">
+        <h3>Admin</h3>
+      </div>
+      <mat-nav-list>
+        <a mat-list-item routerLink="/admin/dashboard" routerLinkActive="active">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>Dashboard</span>
+        </a>
+        <a mat-list-item routerLink="/admin/products" routerLinkActive="active">
+          <mat-icon matListItemIcon>inventory_2</mat-icon>
+          <span matListItemTitle>All Products</span>
+        </a>
+        <a mat-list-item routerLink="/admin/orders" routerLinkActive="active">
+          <mat-icon matListItemIcon>list_alt</mat-icon>
+          <span matListItemTitle>All Orders</span>
+        </a>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <mat-toolbar color="primary" class="navbar">
+        <button mat-icon-button (click)="toggleSidebar()">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span class="title">Inventory Management System - Admin</span>
+        <span class="spacer"></span>
+        <button mat-icon-button (click)="logout()">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </mat-toolbar>
+
+      <div class="content">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</ng-container>
+
+<ng-template #userLayout>
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav mode="side" [(opened)]="sidebarOpen">
+      <div class="sidebar-header">
+        <h3>User</h3>
+      </div>
+      <mat-nav-list>
+        <a mat-list-item routerLink="/user/dashboard" routerLinkActive="active">
+          <mat-icon matListItemIcon>home</mat-icon>
+          <span matListItemTitle>Dashboard</span>
+        </a>
+        <a mat-list-item routerLink="/user/orders" routerLinkActive="active">
+          <mat-icon matListItemIcon>shopping_cart</mat-icon>
+          <span matListItemTitle>Order History</span>
+        </a>
+        <a mat-list-item routerLink="/user/products" routerLinkActive="active">
+          <mat-icon matListItemIcon>storefront</mat-icon>
+          <span matListItemTitle>Available Products</span>
+        </a>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <mat-toolbar color="primary" class="navbar">
+        <button mat-icon-button (click)="toggleSidebar()">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span class="title">Inventory Management System - User</span>
+        <span class="spacer"></span>
+        <button mat-icon-button (click)="logout()">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </mat-toolbar>
+
+      <div class="content">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</ng-template>

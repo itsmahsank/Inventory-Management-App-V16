@@ -1,0 +1,42 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Toastr Styling */
+.ngx-toastr {
+  border-radius: 2px;
+  text-align: center;
+  font-weight: bold;
+  padding: 12px 20px;
+  font-size: 14px;
+  width: 400px !important;
+}
+
+/* Success = green */
+.success-toast {
+  background-color: #4caf50 !important;
+  color: #fff !important;
+}
+
+/* Error = red */
+.error-toast {
+  background-color: #f44336 !important;
+  color: #fff !important;
+}
+
+/* Info = blue (for create) */
+.info-toast {
+  background-color: #1976d2 !important;
+  color: #fff !important;
+}
+
+/* Position bottom right */
+#toast-container {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  left: auto !important;
+  transform: none !important;
+  z-index: 9999 !important;
+}

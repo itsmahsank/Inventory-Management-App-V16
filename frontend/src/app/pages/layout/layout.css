@@ -1,0 +1,44 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+mat-sidenav {
+  width: 200px !important;
+  min-width: 200px !important;
+}
+
+.navbar {
+  background: #000;
+  color: #fff;
+}
+.sidebar-header {
+  padding: 20px;
+  text-align: center;
+  font-size: larger;
+  color: black;
+}
+
+mat-nav-list {
+  padding: 0;
+}
+
+mat-nav-list mat-icon {
+  color: black;
+}
+
+mat-nav-list span {
+  color: black;
+}
+
+.title {
+  margin-left: 10px;
+  font-weight: bold;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.content {
+  padding: 20px;
+}

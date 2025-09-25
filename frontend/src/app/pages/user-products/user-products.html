@@ -1,0 +1,82 @@
+<div class="table-container">
+  <div
+    class="filters"
+    style="display: flex; gap: 10px; margin: 20px 0; justify-content: center; align-items: center"
+  >
+    <mat-form-field appearance="outline">
+      <mat-label>Product Name</mat-label>
+      <input
+        matInput
+        placeholder="e.g., Smartwatch"
+        [(ngModel)]="filters.name"
+        (input)="applyFilters()"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Price</mat-label>
+      <input
+        matInput
+        type="number"
+        placeholder="e.g., 99.99"
+        [(ngModel)]="filters.price"
+        (input)="applyFilters()"
+      />
+      <mat-icon matSuffix>attach_money</mat-icon>
+    </mat-form-field>
+
+   <mat-form-field appearance="outline">
+  <mat-label>Category</mat-label>
+  <mat-select [(ngModel)]="filters.category" (selectionChange)="applyFilters()">
+    <mat-option value="">All</mat-option>
+    <mat-option *ngFor="let c of categories" [value]="c">{{ c | titlecase }}</mat-option>
+  </mat-select>
+</mat-form-field>
+
+
+    <button mat-raised-button color="primary" (click)="applyFilters()">Apply</button>
+    <button mat-stroked-button color="warn" (click)="resetFilters()">Reset</button>
+  </div>
+  <h2 class="title">Available Products</h2>
+
+  <table mat-table [dataSource]="products" class="mat-elevation-z8">
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef (click)="toggleSort('name')">
+        Product <span *ngIf="sortField === 'name'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <td mat-cell *matCellDef="let p">{{ p.name | titlecase }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="price">
+      <th mat-header-cell *matHeaderCellDef (click)="toggleSort('price')">
+        Price <span *ngIf="sortField === 'price'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <td mat-cell *matCellDef="let p">{{ p.price | currency }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef (click)="toggleSort('category')">
+        Category <span *ngIf="sortField === 'category'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <td mat-cell *matCellDef="let p">{{ p.category | titlecase }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['name', 'price', 'category']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['name', 'price', 'category']"></tr>
+  </table>
+  <div
+    class="pagination-container"
+    style="display: flex; justify-content: flex-end; margin-top: 20px"
+  >
+    <mat-paginator
+      [length]="total"
+      [pageSize]="limit"
+      [pageSizeOptions]="limitOptions"
+      [showFirstLastButtons]="true"
+      (page)="changePage($event)"
+    >
+    </mat-paginator>
+  </div>
+</div>
+

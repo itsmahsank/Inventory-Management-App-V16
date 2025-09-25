@@ -1,0 +1,25 @@
+<div class="auth-container" style="width: 100%">
+  <h2 style="font-size: 30px">Login</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input matInput formControlName="password" type="password" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">Login</button>
+    <button
+      mat-raised-button
+      color="secondary"
+      type="submit"
+      style="margin-top: 15px"
+      routerLink="/register"
+    >
+      Register
+    </button>
+  </form>
+</div>

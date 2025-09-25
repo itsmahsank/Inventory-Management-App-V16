@@ -1,0 +1,73 @@
+<h2>Dashboard</h2>
+
+<div class="actions">
+  <button
+    mat-raised-button
+    style="background-color: #5682b1; color: white"
+    (click)="openOrderDialog()"
+  >
+    Create Order
+  </button>
+</div>
+
+<h3>Available Products</h3>
+<div class="table-container">
+  <table mat-table [dataSource]="products" class="mat-elevation-z8">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Product</th>
+      <td mat-cell *matCellDef="let p">{{ p.name | titlecase }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="price">
+      <th mat-header-cell *matHeaderCellDef>Price</th>
+      <td mat-cell *matCellDef="let p">{{ p.price | currency }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef>Category</th>
+      <td mat-cell *matCellDef="let p">{{ p.category | titlecase }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['name', 'price', 'category']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['name', 'price', 'category']"></tr>
+  </table>
+</div>
+
+<h3>Orders History</h3>
+<div class="table-container">
+  <table mat-table [dataSource]="orders" class="mat-elevation-z8">
+    <ng-container matColumnDef="product">
+      <th mat-header-cell *matHeaderCellDef>Product</th>
+      <td mat-cell *matCellDef="let o">{{ o.products[0].name | titlecase }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="quantity">
+      <th mat-header-cell *matHeaderCellDef>Quantity</th>
+      <td mat-cell *matCellDef="let o">{{ o.products[0]?.quantity }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="date">
+      <th mat-header-cell *matHeaderCellDef>Date</th>
+      <td mat-cell *matCellDef="let o">{{ o.createdAt | date : 'short' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let o">
+        <span
+          [ngClass]="{
+            'status-pending': o.status === 'pending',
+            'status-shipped': o.status === 'shipped',
+            'status-delivered': o.status === 'delivered',
+            'status-cancelled': o.status === 'cancelled'
+          }"
+        >
+          {{ o.status | titlecase }}
+        </span>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['product', 'quantity', 'date', 'status']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['product', 'quantity', 'date', 'status']"></tr>
+  </table>
+</div>

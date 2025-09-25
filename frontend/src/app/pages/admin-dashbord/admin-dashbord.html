@@ -1,0 +1,63 @@
+<div class="stats-row">
+  <mat-card style="background-color: #468a9a">Total Products: {{ totalProducts }}</mat-card>
+  <mat-card style="background-color: #948979">Total Users: {{ totalUsers }}</mat-card>
+  <mat-card style="background-color: #a55b4b">Total Orders: {{ totalOrders }}</mat-card>
+  <mat-card style="background-color: #557c56">Total Categories: {{ totalCategories }}</mat-card>
+</div>
+
+<h2 class="section-title">Recent Orders</h2>
+<div class="table-container">
+  <table
+    mat-table
+    [dataSource]="recentOrders"
+    class="mat-elevation-z8"
+    style="justify-content: space-evenly; align-items: center"
+  >
+    <ng-container matColumnDef="product">
+      <th mat-header-cell *matHeaderCellDef>Product</th>
+      <td mat-cell *matCellDef="let order">{{ order.products[0]?.name   | titlecase }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="quantity">
+      <th mat-header-cell *matHeaderCellDef>Quantity</th>
+      <td mat-cell *matCellDef="let order">{{ order.products[0]?.quantity }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="user">
+      <th mat-header-cell *matHeaderCellDef>User</th>
+      <td mat-cell *matCellDef="let order">{{ order.user?.name | titlecase }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="time">
+      <th mat-header-cell *matHeaderCellDef>Order Time</th>
+      <td mat-cell *matCellDef="let order">{{ order.createdAt | date : 'short' }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['product', 'quantity', 'user', 'time']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['product', 'quantity', 'user', 'time']"></tr>
+  </table>
+</div>
+
+<h2 class="section-title">Available Stock</h2>
+<div class="table-container">
+  <table mat-table [dataSource]="stockTable" class="mat-elevation-z8">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Product Name</th>
+      <td mat-cell *matCellDef="let product">{{ product.name | titlecase }}</td>
+
+    </ng-container>
+
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef>Category</th>
+      <td mat-cell *matCellDef="let product">{{ product.category | titlecase }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="stock">
+      <th mat-header-cell *matHeaderCellDef>Quantity</th>
+      <td mat-cell *matCellDef="let product">{{ product.stock }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['name', 'category', 'stock']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['name', 'category', 'stock']"></tr>
+  </table>
+</div>
