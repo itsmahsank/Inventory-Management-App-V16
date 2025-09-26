@@ -37,19 +37,15 @@ export class Orders {
       sortOrder: this.sortOrder,
       ...this.filters,
     };
-    
+
     if (params.price && params.price !== '') {
       params.price = Number(params.price);
     }
-    
-    console.log('Frontend sending params:', params);
-    
-    this.orderService
-      .getAllOrders(params)
-      .subscribe((res) => {
-        this.orders = res.orders;
-        this.total = res.total;
-      });
+
+    this.orderService.getAllOrders(params).subscribe((res) => {
+      this.orders = res.orders;
+      this.total = res.total;
+    });
   }
 
   changePage(newPage: number) {

@@ -4,98 +4,49 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { ToastrModule } from 'ngx-toastr';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-
-import { MatButtonModule } from '@angular/material/button';
-import { MatTableModule } from '@angular/material/table';
-import { MatDialogModule } from '@angular/material/dialog';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatPaginatorModule } from '@angular/material/paginator';
-import { MatOptionModule } from '@angular/material/core';
-import { MatIconModule } from '@angular/material/icon';
-import { MatCardModule } from '@angular/material/card';
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatSidenavModule } from '@angular/material/sidenav';
-import { MatListModule } from '@angular/material/list';
-import { MatMenuModule } from '@angular/material/menu';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
-
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
 import { TokenInterceptor } from './Interceptor/token-interceptor';
 import { ErrorInterceptor } from './Interceptor/error-interceptor-interceptor';
 
 
-import { Login } from './pages/auth/login/login';
-import { Register } from './pages/auth/register/register';
-import { Layout } from './pages/layout/layout';
-import { Products } from './pages/products/products';
-import { Orders } from './pages/orders/orders';
-import { AdminDashbord } from './pages/admin-dashbord/admin-dashbord';
-import { UserOrders } from './pages/user-orders/user-orders';
-import { UserDashbord } from './pages/user-dashbord/user-dashbord';
-import { UserProducts } from './pages/user-products/user-products';
-import { ProductDialog } from './pages/product-dialog/product-dialog';
-import { OrderDialog } from './pages/order-dialog/order-dialog';
-import { ConfirmDialog } from './shared/confirm-dialog/confirm-dialog';
-
-
 import { AuthGuard } from './guards/auth-guard';
 import { AdminGuard } from './guards/admin-guard';
 import { UserGuard } from './guards/user-guard';
+import { AuthModule } from './pages/auth/auth.module';
+import { AdminDashbordModule } from './pages/admin-dashbord/admin-dashbord.module';
+import { ProductsModule } from './pages/products/products.module';
+import { OrdersModule } from './pages/orders/orders.module';
+import { UserDashbordModule } from './pages/user-dashbord/user-dashbord.module';
+import { UserOrdersModule } from './pages/user-orders/user-orders.module';
+import { UserProductsModule } from './pages/user-products/user-products.module';
+import { LayoutModule } from './pages/layout/layout.module';
+import { ProductDialogModule } from './pages/product-dialog/product-dialog.module';
+import { OrderDialogModule } from './pages/order-dialog/order-dialog.module';
+import { ConfirmDialogModule } from './shared/confirm-dialog/confirm-dialog.module';
+import { MaterialModule } from './shared/material.module';
 
 @NgModule({
   declarations: [
-    AppComponent,
-    Login,
-    Register,
-    Layout,
-    Products,
-    Orders,
-    AdminDashbord,
-    UserOrders,
-    UserDashbord,
-    UserProducts,
-    ProductDialog,
-    OrderDialog,
-    ConfirmDialog
+    AppComponent
   ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
     HttpClientModule,
     RouterModule.forRoot(routes),
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    MatButtonModule,
-    MatTableModule,
-    MatDialogModule,
-    MatInputModule,
-    MatSelectModule,
-    MatFormFieldModule,
-    MatPaginatorModule,
-    MatOptionModule,
-    MatIconModule,
-    MatCardModule,
-    MatToolbarModule,
-    MatSidenavModule,
-    MatListModule,
-    MatMenuModule,
-    MatSnackBarModule,
-    MatProgressSpinnerModule,
-    MatCheckboxModule,
-    MatRadioModule,
-    MatDatepickerModule,
-    MatNativeDateModule,
+    MaterialModule,
+    AuthModule,
+    AdminDashbordModule,
+    ProductsModule,
+    OrdersModule,
+    UserDashbordModule,
+    UserOrdersModule,
+    UserProductsModule,
+    LayoutModule,
+    ProductDialogModule,
+    OrderDialogModule,
+    ConfirmDialogModule,
     ToastrModule.forRoot({
       timeOut: 5000,
       positionClass: 'toast-bottom-right',

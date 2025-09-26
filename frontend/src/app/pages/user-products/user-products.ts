@@ -28,16 +28,16 @@ export class UserProducts implements OnInit {
 
   constructor(private productService: ProductService) {}
 
-ngOnInit() {
-  this.loadProducts();
-  this.loadCategories();
-}
+  ngOnInit() {
+    this.loadProducts();
+    this.loadCategories();
+  }
 
-loadCategories() {
-  this.productService.getCategories().subscribe((res: string[]) => {
-    this.categories = res || [];
-  });
-}
+  loadCategories() {
+    this.productService.getCategories().subscribe((res: string[]) => {
+      this.categories = res || [];
+    });
+  }
 
   loadProducts() {
     const params = {

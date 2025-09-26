@@ -56,19 +56,10 @@ export class UserOrders implements OnDestroy {
 
     this.orderService.getMyOrders(params).subscribe({
       next: (res: any) => {
-        console.log('Orders response:', res);
         this.orders = res.orders || [];
         this.total = res.total || 0;
-        console.log('Orders array:', this.orders);
-        if (this.orders.length > 0) {
-          console.log('First order:', this.orders[0]);
-          console.log('First order products:', this.orders[0].products);
-        } else {
-          console.log('No orders found');
-        }
       },
       error: (error) => {
-        console.error('Error fetching orders:', error);
         this.orders = [];
         this.total = 0;
       },

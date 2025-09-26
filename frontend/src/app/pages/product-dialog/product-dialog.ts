@@ -14,7 +14,6 @@ export class ProductDialog {
   isEdit = false;
   categories: string[] = [];
 
-
   constructor(
     private fb: FormBuilder,
     private productService: ProductService,
@@ -35,11 +34,11 @@ export class ProductDialog {
     }
   }
 
- ngOnInit() {
-  this.productService.getCategories().subscribe((res) => {
-    this.categories = res;
-  });
-}
+  ngOnInit() {
+    this.productService.getCategories().subscribe((res) => {
+      this.categories = res;
+    });
+  }
 
   submit() {
     const formData = {

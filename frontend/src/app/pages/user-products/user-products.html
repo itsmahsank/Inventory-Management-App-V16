@@ -25,14 +25,13 @@
       <mat-icon matSuffix>attach_money</mat-icon>
     </mat-form-field>
 
-   <mat-form-field appearance="outline">
-  <mat-label>Category</mat-label>
-  <mat-select [(ngModel)]="filters.category" (selectionChange)="applyFilters()">
-    <mat-option value="">All</mat-option>
-    <mat-option *ngFor="let c of categories" [value]="c">{{ c | titlecase }}</mat-option>
-  </mat-select>
-</mat-form-field>
-
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="filters.category" (selectionChange)="applyFilters()">
+        <mat-option value="">All</mat-option>
+        <mat-option *ngFor="let c of categories" [value]="c">{{ c | titlecase }}</mat-option>
+      </mat-select>
+    </mat-form-field>
 
     <button mat-raised-button color="primary" (click)="applyFilters()">Apply</button>
     <button mat-stroked-button color="warn" (click)="resetFilters()">Reset</button>
@@ -40,7 +39,6 @@
   <h2 class="title">Available Products</h2>
 
   <table mat-table [dataSource]="products" class="mat-elevation-z8">
-
     <ng-container matColumnDef="name">
       <th mat-header-cell *matHeaderCellDef (click)="toggleSort('name')">
         Product <span *ngIf="sortField === 'name'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
@@ -79,4 +77,3 @@
     </mat-paginator>
   </div>
 </div>
-

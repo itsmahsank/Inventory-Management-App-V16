@@ -53,7 +53,7 @@ export class AdminDashbord implements OnInit {
       )
       .subscribe((res: any) => {
         const orders = Array.isArray(res) ? res : res?.orders ?? [];
-        this.totalOrders = res?.total ?? orders.length; 
+        this.totalOrders = res?.total ?? orders.length;
         this.recentOrders = orders.slice(0, 3);
       });
 
