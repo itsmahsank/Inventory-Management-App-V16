@@ -1,7 +1,5 @@
 import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { CommonModule } from '@angular/common';
-import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 interface ConfirmDialogData {
   title?: string;
@@ -12,8 +10,6 @@ interface ConfirmDialogData {
 
 @Component({
   selector: 'app-confirm-dialog',
-  standalone: true,
-  imports: [CommonModule, MatDialogModule, MatButtonModule],
   templateUrl: './confirm-dialog.html',
   styleUrls: ['./confirm-dialog.css']
 })

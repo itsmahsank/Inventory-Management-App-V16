@@ -1,28 +1,10 @@
 import { Component } from '@angular/core';
 import { OrderService } from '../../services/order-service';
-import { CommonModule } from '@angular/common';
-import { MatSelectModule } from '@angular/material/select';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatTableModule } from '@angular/material/table';
-import { FormsModule } from '@angular/forms';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { PageEvent } from '@angular/material/paginator';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-orders',
-  standalone: true,
-  imports: [
-    CommonModule,
-    MatTableModule,
-    MatSelectModule,
-    MatFormFieldModule,
-    FormsModule,
-    MatInputModule,
-    MatButtonModule,
-    MatPaginatorModule,
-  ],
   templateUrl: './orders.html',
   styleUrls: ['./orders.css'],
 })
@@ -48,14 +30,24 @@ export class Orders {
   }
 
   loadOrders() {
+    // Convert price to number if it exists
+    const params: any = {
+      page: this.page,
+      limit: this.limit,
+      sortField: this.sortField,
+      sortOrder: this.sortOrder,
+      ...this.filters,
+    };
+    
+    // Ensure price is converted to number
+    if (params.price && params.price !== '') {
+      params.price = Number(params.price);
+    }
+    
+    console.log('Frontend sending params:', params);
+    
     this.orderService
-      .getAllOrders({
-        page: this.page,
-        limit: this.limit,
-        sortField: this.sortField,
-        sortOrder: this.sortOrder,
-        ...this.filters,
-      })
+      .getAllOrders(params)
       .subscribe((res) => {
         this.orders = res.orders;
         this.total = res.total;

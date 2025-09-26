@@ -1,15 +1,10 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../../../services/auth-service';
-import { Router, RouterLink } from '@angular/router';
-import { ReactiveFormsModule, FormGroup, FormControl, FormBuilder } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
+import { Router } from '@angular/router';
+import { FormGroup, FormBuilder } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
-  standalone: true,
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, RouterLink],
   templateUrl: './login.html',
   styleUrls: ['./login.css'],
 })

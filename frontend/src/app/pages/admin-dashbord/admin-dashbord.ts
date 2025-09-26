@@ -2,16 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { ProductService } from '../../services/product-service';
 import { OrderService } from '../../services/order-service';
 import { AuthService } from '../../services/auth-service';
-import { CommonModule, DatePipe } from '@angular/common';
-import { MatCardModule } from '@angular/material/card';
-import { MatTableModule } from '@angular/material/table';
 import { ToastrService } from 'ngx-toastr';
 import { catchError, of } from 'rxjs';
 
 @Component({
   selector: 'app-admin-dashbord',
-  standalone: true,
-  imports: [CommonModule, MatCardModule, MatTableModule, DatePipe],
   templateUrl: './admin-dashbord.html',
   styleUrls: ['./admin-dashbord.css'],
 })

@@ -1,35 +1,13 @@
 import { Component } from '@angular/core';
 import { ProductService } from '../../services/product-service';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { ProductDialog } from '../product-dialog/product-dialog';
-import { MatTableModule } from '@angular/material/table';
-import { MatButtonModule } from '@angular/material/button';
-import { CommonModule } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
 import { ConfirmDialog } from '../../shared/confirm-dialog/confirm-dialog';
-import { FormsModule } from '@angular/forms';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
-import { MatOptionModule } from '@angular/material/core';
+import { PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-products',
-  standalone: true,
-  imports: [
-    CommonModule,
-    MatButtonModule,
-    MatTableModule,
-    MatDialogModule,
-    FormsModule,
-    MatInputModule,
-    MatSelectModule,
-    MatFormFieldModule,
-    MatPaginatorModule,
-    MatOptionModule,
-    MatButtonModule,
-  ],
   templateUrl: './products.html',
   styleUrls: ['./products.css'],
 })

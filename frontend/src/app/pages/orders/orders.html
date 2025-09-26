@@ -65,10 +65,10 @@
     </ng-container>
 
     <ng-container matColumnDef="price">
-      <th mat-header-cell *matHeaderCellDef (click)="toggleSort('totalPrice')">
-        Price <span *ngIf="sortField === 'totalPrice'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+      <th mat-header-cell *matHeaderCellDef (click)="toggleSort('products.price')">
+        Price <span *ngIf="sortField === 'products.price'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
       </th>
-      <td mat-cell *matCellDef="let order">{{ order.totalPrice }}</td>
+      <td mat-cell *matCellDef="let order">{{ order.products[0]?.price }}</td>
     </ng-container>
 
     <ng-container matColumnDef="date">

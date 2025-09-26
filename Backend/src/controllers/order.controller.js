@@ -118,6 +118,7 @@ const getAllOrders = async (req, res) => {
 
     if (status) query.status = status.toLowerCase();
     if (quantity) query["products.quantity"] = Number(quantity);
+    // Filter by product line item price (exact match)
     if (price) query["products.price"] = Number(price);
     if (name) query["products.name"] = { $regex: name, $options: "i" };
 
@@ -129,6 +130,17 @@ const getAllOrders = async (req, res) => {
       query.user = { $in: userIds };
     }
 
+    console.log('Query for getAllOrders:', JSON.stringify(query, null, 2));
+    
+    // Debug: Show sample order data to understand price structure
+    const sampleOrder = await Order.findOne().populate("user", "name email");
+    if (sampleOrder) {
+      console.log('Sample order data:', JSON.stringify({
+        totalPrice: sampleOrder.totalPrice,
+        products: sampleOrder.products.map(p => ({ name: p.name, price: p.price, quantity: p.quantity }))
+      }, null, 2));
+    }
+    
     const total = await Order.countDocuments(query);
 
     const orders = await Order.find(query)

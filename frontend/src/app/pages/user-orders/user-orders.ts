@@ -2,14 +2,7 @@ import { Component, OnDestroy } from '@angular/core';
 import { OrderService } from '../../services/order-service';
 import { ProductService } from '../../services/product-service';
 import { MatDialog } from '@angular/material/dialog';
-import { CommonModule } from '@angular/common';
-import { MatButtonModule } from '@angular/material/button';
-import { MatTableModule } from '@angular/material/table';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { FormsModule } from '@angular/forms';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { PageEvent } from '@angular/material/paginator';
 import { OrderDialog } from '../order-dialog/order-dialog';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription, interval } from 'rxjs';
@@ -17,17 +10,6 @@ import { switchMap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-user-orders',
-  standalone: true,
-  imports: [
-    CommonModule,
-    MatButtonModule,
-    MatTableModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-    FormsModule,
-    MatPaginatorModule,
-  ],
   templateUrl: './user-orders.html',
   styleUrls: ['./user-orders.css'],
 })

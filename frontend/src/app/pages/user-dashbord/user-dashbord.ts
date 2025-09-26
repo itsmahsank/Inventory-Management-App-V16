@@ -2,10 +2,6 @@ import { Component, OnDestroy } from '@angular/core';
 import { ProductService } from '../../services/product-service';
 import { OrderService } from '../../services/order-service';
 import { MatDialog } from '@angular/material/dialog';
-import { CommonModule } from '@angular/common';
-import { MatButtonModule } from '@angular/material/button';
-import { MatTableModule } from '@angular/material/table';
-import { MatDialogModule } from '@angular/material/dialog';
 import { OrderDialog } from '../order-dialog/order-dialog';
 import { Subscription, interval } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
@@ -13,8 +9,6 @@ import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-user-dashbord',
-  standalone: true,
-  imports: [CommonModule, MatButtonModule, MatTableModule],
   templateUrl: './user-dashbord.html',
   styleUrls: ['./user-dashbord.css'],
 })
