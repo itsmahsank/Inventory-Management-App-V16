@@ -21,14 +21,11 @@ export const routes: Routes = [
     component: Layout,
     canActivate: [AuthGuard],
     children: [
-      // Default: redirect to user dashboard
+      
       { path: '', redirectTo: 'user/dashboard', pathMatch: 'full' },
-      // Admin routes
       { path: 'admin/dashboard', component: AdminDashbord, canActivate: [AdminGuard] },
       { path: 'admin/products', component: Products, canActivate: [AdminGuard] },
       { path: 'admin/orders', component: Orders, canActivate: [AdminGuard] },
-
-      // User routes
       { path: 'user/dashboard', component: UserDashbord, canActivate: [UserGuard] },
       { path: 'user/orders', component: UserOrders, canActivate: [UserGuard] },
       { path: 'user/products', component: UserProducts, canActivate: [UserGuard] },

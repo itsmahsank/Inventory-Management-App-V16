@@ -30,7 +30,6 @@ export class Orders {
   }
 
   loadOrders() {
-    // Convert price to number if it exists
     const params: any = {
       page: this.page,
       limit: this.limit,
@@ -39,7 +38,6 @@ export class Orders {
       ...this.filters,
     };
     
-    // Ensure price is converted to number
     if (params.price && params.price !== '') {
       params.price = Number(params.price);
     }

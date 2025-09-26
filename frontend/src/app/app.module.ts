@@ -7,7 +7,6 @@ import { ToastrModule } from 'ngx-toastr';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
-// Angular Material Modules
 import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -34,7 +33,7 @@ import { routes } from './app.routes';
 import { TokenInterceptor } from './Interceptor/token-interceptor';
 import { ErrorInterceptor } from './Interceptor/error-interceptor-interceptor';
 
-// Import all components
+
 import { Login } from './pages/auth/login/login';
 import { Register } from './pages/auth/register/register';
 import { Layout } from './pages/layout/layout';
@@ -48,7 +47,7 @@ import { ProductDialog } from './pages/product-dialog/product-dialog';
 import { OrderDialog } from './pages/order-dialog/order-dialog';
 import { ConfirmDialog } from './shared/confirm-dialog/confirm-dialog';
 
-// Import guards
+
 import { AuthGuard } from './guards/auth-guard';
 import { AdminGuard } from './guards/admin-guard';
 import { UserGuard } from './guards/user-guard';
