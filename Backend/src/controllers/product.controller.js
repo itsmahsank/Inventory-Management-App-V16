@@ -19,7 +19,7 @@ const getAllProducts = async (req, res) => {
 
     if (name) query.name = { $regex: name, $options: "i" };
     if (price) query.price = Number(price);
-  if (category) query.category = { $regex: new RegExp(`^${category}$`, "i") };
+    if (category) query.category = { $regex: new RegExp(`^${category}$`, "i") };
 
 
 

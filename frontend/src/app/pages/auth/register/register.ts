@@ -2,6 +2,9 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { AuthService } from '../../../services/auth-service';
 import { Router } from '@angular/router';
+improt {MaterialModule} from '../../../material/material.module';
+import { AppModule } from 'src/app/app.module';   
+
 
 @Component({
   selector: 'app-register',

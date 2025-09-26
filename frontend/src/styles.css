@@ -1,7 +1,11 @@
-
-
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
 
 .ngx-toastr {
   border-radius: 2px;
@@ -12,24 +16,20 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   width: 400px !important;
 }
 
-
 .success-toast {
   background-color: #4caf50 !important;
   color: #fff !important;
 }
-
 
 .error-toast {
   background-color: #f44336 !important;
   color: #fff !important;
 }
 
-
 .info-toast {
   background-color: #1976d2 !important;
   color: #fff !important;
 }
-
 
 #toast-container {
   position: fixed !important;

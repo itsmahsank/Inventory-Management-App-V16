@@ -97,7 +97,7 @@ import { UserGuard } from './guards/user-guard';
     MatDatepickerModule,
     MatNativeDateModule,
     ToastrModule.forRoot({
-      timeOut: 3000,
+      timeOut: 5000,
       positionClass: 'toast-bottom-right',
       preventDuplicates: true,
       progressBar: false,
